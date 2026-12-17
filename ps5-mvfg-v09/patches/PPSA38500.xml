@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <TitleID>
+    <ID>PPSA01547</ID>
+    <ID>PPSA29660</ID>
+    <ID>PPSA38500</ID>
+  </TitleID>
+  <Metadata Title="the game" Name="60 FPS" Note="Criminal's original. Requires 120 HZ screen and 120 HZ forced on in settings menu of PS Patch System." Author="Criminal" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x045ec831" Value="9090909090909090" />
+      <Line Type="bytes" Address="0x04373ef3" Value="9090909090909090" />
+      <Line Type="bytes" Address="0x0afab4a0" Value="3ec3ae39" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="Full refresh (60 Hz: 60 cap, 120 Hz: uncapped)" Note="Untested. Flip rate 0 instead of 1: caps at the screen refresh. 60 Hz screen = 60 without forcing 120 Hz; 120 HZ forced = no cap below 120, use with VRR (Apply to Unsupported Games). Enable only one the game patch." Author="Criminal + flip-rate edit" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x045ec831" Value="9090909090909090" />
+      <Line Type="bytes" Address="0x04373ef3" Value="9090909090909090" />
+      <Line Type="bytes" Address="0x0afab4a0" Value="3ec3ae39" />
+      <Line Type="bytes" Address="0x048a3300" Value="be000000004531f690909090" />
+      <Line Type="bytes" Address="0x0891c8a8" Value="be000000004531f690909090" />
+      <Line Type="bytes" Address="0x08922321" Value="be000000004531ff9090909090" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="PSSR off (frame generation on backports that keep PSSR)" Note="Makes the game use its non-PSSR upscaler, as the 13.00 backport does: the frame generation reads its motion vectors there. Needed on 11.60 backports that leave the PSSR check alone. Can be combined with one FPS patch." Author="ps5-mvfg" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x09367550" Value="31c0c3" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="GPU memory -1 GiB (base PS5 frame generation)" Note="Base PS5: makes the game's single 6236 MiB GPU memory block 1 GiB smaller, so the frame generation's display buffers and memory fit (a base PS5 has ~76 MiB spare, and the game stops at startup without this). Tested on a base PS5, 11.40: plays normally, frame generation runs at stock resolution. Not needed on a PS5 Pro." Author="ps5-mvfg" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x0107a3e1" Value="0000c04501000000" />
+      <Line Type="bytes" Address="0x0107a627" Value="0000c04501000000" />
+      <Line Type="bytes" Address="0x0188f3b7" Value="0000c04501000000" />
+      <Line Type="bytes" Address="0x068a230e" Value="0000c04501000000" />
+      <Line Type="bytes" Address="0x06ba2cf2" Value="0000c04501000000" />
+      <Line Type="bytes" Address="0x08880de4" Value="0000c04501000000" />
+      <Line Type="bytes" Address="0x088811d7" Value="0000c04501000000" />
+      <Line Type="bytes" Address="0x089443a4" Value="0000c04501000000" />
+      <Line Type="bytes" Address="0x08f032ec" Value="0000c04501000000" />
+      <Line Type="bytes" Address="0x08f03968" Value="0000c04501000000" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="Built-in FPS counter" Note="The game's own FPS / CPU / GPU counter at the bottom of the screen, with its FPS and CPU fields fixed. Uses 36 bytes at 0x09369480 in the code's free tail: check other patches you combine it with do not use that range." Author="ps5-mvfg" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x01b51dec" Value="eb" />
+      <Line Type="bytes" Address="0x056f0d8e" Value="909090909090" />
+      <Line Type="bytes" Address="0x0564aa50" Value="909090909090" />
+      <Line Type="bytes" Address="0x09369480" Value="56488d05c83c04028d710483fe05720383ee05488b0cc8482b0cf04889c8488b0cf25ec3" />
+      <Line Type="bytes" Address="0x01b51e92" Value="e8e975810790909090909090909090909090" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="Motion blur off (cleaner generated frames)" Note="Turns the game's motion blur off at both places it is read: the blur smears what frame generation interpolates (fewer smeared edges around the player and cars). Sites from leomars32012-cyber's FPS unlocker, as used by LPZ Framegen (Lilpez). Can be combined with the other patches." Author="leomars32012-cyber / LPZ Framegen" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x04467792" Value="30c090909090" />
+      <Line Type="bytes" Address="0x068bbf36" Value="30c090909090" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="Locked 40 FPS (120 Hz)" Note="Untested. Flip rate 2 with 120 HZ forced: every 3rd vblank = even 40 fps. Enable only one the game patch." Author="Criminal + flip-rate edit" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x045ec831" Value="9090909090909090" />
+      <Line Type="bytes" Address="0x04373ef3" Value="9090909090909090" />
+      <Line Type="bytes" Address="0x0afab4a0" Value="3ec3ae39" />
+      <Line Type="bytes" Address="0x048a3300" Value="be020000004531f690909090" />
+      <Line Type="bytes" Address="0x0891c8a8" Value="be020000004531f690909090" />
+      <Line Type="bytes" Address="0x08922321" Value="be020000004531ff9090909090" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="PSSR scale 35 % (1344x756 at 4K)" Note="PS5 Pro with PSSR: PSSR renders 1344x756 and upscales to 4K. Needs a frame generation build made for that size." Author="NBT, Criminal, HSgod, ZiZc3, EizoVoid, leomars32012-cyber" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x066e6bc5" Value="b83333b33ec5f96ec0eb37" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="PSSR jitter 128 phases (for PSSR 35 %)" Note="PS5 Pro with PSSR at 35 %: the upscaler's sub-pixel jitter repeats after 128 frames instead of 32, as the larger upscale needs. Fewer flickering dots where bright sky shows through foliage." Author="bsk193" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x066e6a18" Value="7f" />
+      <Line Type="bytes" Address="0x066e72fd" Value="7f" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="PSSR texture bias for 35 %" Note="PS5 Pro with PSSR at 35 %: the texture LOD bias loses its extra -1 (-1.51 instead of -2.51), about what the game uses at its own PSSR size. Less sparkle on foliage; distant textures slightly softer." Author="bsk193" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x066e6359" Value="0f1f840000000000" />
+      <Line Type="bytes" Address="0x066e7b1e" Value="0f1f840000000000" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="PS5 preset on PS5 Pro with PSSR" Note="The game uses the base PS5's graphics configuration on a Pro, PSSR kept: more frames a second." Author="Criminal, Raul (VI-Patch)" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x01471014" Value="c05bc208" />
+      <Line Type="bytes" Address="0x02096653" Value="81050008" />
+      <Line Type="bytes" Address="0x03909c44" Value="8fcf7806" />
+      <Line Type="bytes" Address="0x03ce6abd" Value="17013b06" />
+      <Line Type="bytes" Address="0x0420fb6b" Value="6870e805" />
+      <Line Type="bytes" Address="0x04371ee0" Value="f44cd205" />
+      <Line Type="bytes" Address="0x045c5882" Value="5213ad05" />
+      <Line Type="bytes" Address="0x048a46e3" Value="f1247f05" />
+      <Line Type="bytes" Address="0x0499bcad" Value="27af6f05" />
+      <Line Type="bytes" Address="0x0499d560" Value="74966f05" />
+      <Line Type="bytes" Address="0x067ef6b0" Value="23758a03" />
+      <Line Type="bytes" Address="0x07356c17" Value="bcffd302" />
+      <Line Type="bytes" Address="0x08828de8" Value="ebdd8601" />
+      <Line Type="bytes" Address="0x08828e05" Value="cedd8601" />
+      <Line Type="bytes" Address="0x08828ec5" Value="0edd8601" />
+      <Line Type="bytes" Address="0x08828ee2" Value="f1dc8601" />
+      <Line Type="bytes" Address="0x0882a875" Value="5ec38601" />
+      <Line Type="bytes" Address="0x0882a892" Value="41c38601" />
+      <Line Type="bytes" Address="0x0882a956" Value="7dc28601" />
+      <Line Type="bytes" Address="0x0882a973" Value="60c28601" />
+      <Line Type="bytes" Address="0x0891ca7b" Value="58a17701" />
+      <Line Type="bytes" Address="0x08f6eab8" Value="1c811201" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="PS5 preset on PS5 Pro with TAA" Note="PS5 Pro with PSSR off: the game uses the base PS5's graphics configuration and its own TAA upscaler. No flashing dots where bright sky shows through foliage; softer than PSSR." Author="Criminal, Raul (VI-Patch)" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x004f3447" Value="8c37ba09" />
+      <Line Type="bytes" Address="0x004f348a" Value="4937ba09" />
+      <Line Type="bytes" Address="0x004f6e24" Value="affdb909" />
+      <Line Type="bytes" Address="0x004f6e73" Value="60fdb909" />
+      <Line Type="bytes" Address="0x004f7014" Value="bffbb909" />
+      <Line Type="bytes" Address="0x004f7055" Value="7efbb909" />
+      <Line Type="bytes" Address="0x004fb9c9" Value="0ab2b909" />
+      <Line Type="bytes" Address="0x00756285" Value="4e099409" />
+      <Line Type="bytes" Address="0x01471014" Value="c05bc208" />
+      <Line Type="bytes" Address="0x018960f2" Value="e10a8008" />
+      <Line Type="bytes" Address="0x018997a6" Value="2dd47f08" />
+      <Line Type="bytes" Address="0x02096653" Value="81050008" />
+      <Line Type="bytes" Address="0x02d93532" Value="a1363007" />
+      <Line Type="bytes" Address="0x02efc167" Value="6caa1907" />
+      <Line Type="bytes" Address="0x03909c44" Value="8fcf7806" />
+      <Line Type="bytes" Address="0x03c5824a" Value="89e94306" />
+      <Line Type="bytes" Address="0x03c5829e" Value="35e94306" />
+      <Line Type="bytes" Address="0x03c583dc" Value="f7e74306" />
+      <Line Type="bytes" Address="0x03ce6abd" Value="17013b06" />
+      <Line Type="bytes" Address="0x0420fb6b" Value="6870e805" />
+      <Line Type="bytes" Address="0x04371ee0" Value="f44cd205" />
+      <Line Type="bytes" Address="0x045c5882" Value="5213ad05" />
+      <Line Type="bytes" Address="0x048a46e3" Value="f1247f05" />
+      <Line Type="bytes" Address="0x0499bcad" Value="27af6f05" />
+      <Line Type="bytes" Address="0x0499d560" Value="74966f05" />
+      <Line Type="bytes" Address="0x066e5ef5" Value="de0c9b03" />
+      <Line Type="bytes" Address="0x066e5f8d" Value="460c9b03" />
+      <Line Type="bytes" Address="0x066e676a" Value="69049b03" />
+      <Line Type="bytes" Address="0x066e6c98" Value="3bff9a03" />
+      <Line Type="bytes" Address="0x067ef6b0" Value="23758a03" />
+      <Line Type="bytes" Address="0x0682b77c" Value="57b48603" />
+      <Line Type="bytes" Address="0x068b09cc" Value="07627e03" />
+      <Line Type="bytes" Address="0x068b1040" Value="935b7e03" />
+      <Line Type="bytes" Address="0x07356c17" Value="bcffd302" />
+      <Line Type="bytes" Address="0x08828de8" Value="ebdd8601" />
+      <Line Type="bytes" Address="0x08828e05" Value="cedd8601" />
+      <Line Type="bytes" Address="0x08828ec5" Value="0edd8601" />
+      <Line Type="bytes" Address="0x08828ee2" Value="f1dc8601" />
+      <Line Type="bytes" Address="0x0882a875" Value="5ec38601" />
+      <Line Type="bytes" Address="0x0882a892" Value="41c38601" />
+      <Line Type="bytes" Address="0x0882a956" Value="7dc28601" />
+      <Line Type="bytes" Address="0x0882a973" Value="60c28601" />
+      <Line Type="bytes" Address="0x0891ca7b" Value="58a17701" />
+      <Line Type="bytes" Address="0x08f6eab8" Value="1c811201" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="L3+R3 effect image lifetimes (render below output)" Note="Keeps the L3+R3 / aim / throw effect's render-size images alive until the effect's last read, so no other image reuses their memory first (red / green blocks at some render sizes). For a render below the output only." Author="bsk" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x03c6a184" Value="bf8300ac00" />
+      <Line Type="bytes" Address="0x03c6a1e0" Value="bf8300ac00" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="Skip intro logos" Note="Skips the logo movie at startup." Author="ZiZc3" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x04877f43" Value="c7470801000000eb0f" />
+      <Line Type="bytes" Address="0x04877f50" Value="817f04a45f0e057502ebe8e940e8ffff" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="Close game fix" Note="Fixes the hang and the CE-108255-1 error when you close the game from the PS menu after loading a save." Author="Eizovoid" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x069743b2" Value="01" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="Dynamic weather" Note="Experimental. Skips the calendar forecast and lets the weather cycle pick from all 181 of the game's cycles (rain, clouds, storms), not only the region's sunny list." Author="HSgod" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x057bb0f0" Value="31c0c3" />
+      <Line Type="bytes" Address="0x018e7421" Value="6bc043660f1f44000031d241b9b500000041f7f10f1f40000f1f440000488b3d63fc2a0c89d06690488d34808d4272" />
+      <Line Type="bytes" Address="0x018e749f" Value="89d16690" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="Field of view 110 %" Note="Third person: the view 10 % wider (tan of half the angle x 1.1), proportions kept, cutscenes included; first person and other aspect ratios stay as shipped. Enable only one Field of view entry. ZiZc3's VI-Patch view cave, widen rule from Kemerd's Broadside-RT (GPL-3.0)." Author="ZiZc3, Kemerd" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x0936a270" Value="e86e000000e9e900b1f7e864000000c4e3792285d4f1ffff01e9c601b1f75051524969d4b00000004801da8b0d771885058b82101d0000e8510000008982101d00005a5958f60558c78b0404e96be3b0f75051c5f97ec9c5f97ec0e82d000000c5f96ec05958c5fa118bdc060000e9611da0f850518b0d2d1885058b85d0f1ffffe807000000c5f96ec05958c381e92301df3f81f92c1a09000f878e0000003d000020430f838300000050488d055edc8505e8811c000075044883c0088b0885c975098b88881f70fb67e30383e9645885c97509833db5fbf5000074504883ec08894c2404890424d90424c7042435fa0e3cd80c24d9f2ddd8d9c0d80d8ffbf500dec1d9c0da4c2404c704240ad7233cd80c24dec1d9e8d9f3c70424e12ee542d80c24d91c248b04244883c408c3" />
+      <Line Type="bytes" Address="0x0936bfa8" Value="50518b0db0b38b0467e32dffc981e1d42b57004869c110010000488b0d9fb38b04e3154801c86a10598178105eea952b740b4883c010e2f14885e4eb10488b40184885c074f283b898000000025958c3" />
+      <Line Type="bytes" Address="0x00e7a35b" Value="e910ff4e080f1f00" />
+      <Line Type="bytes" Address="0x00e7a44c" Value="e929fe4e080f1f00" />
+      <Line Type="bytes" Address="0x00e78625" Value="e9641c4f086690" />
+      <Line Type="bytes" Address="0x01d6c03c" Value="e980e25f070f1f00" />
+      <Line Type="bytes" Address="0x0a2c9f08" Value="6e000000" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="Field of view 120 %" Note="Third person: the view 20 % wider (tan of half the angle x 1.2), proportions kept, cutscenes included; first person and other aspect ratios stay as shipped. Enable only one Field of view entry. ZiZc3's VI-Patch view cave, widen rule from Kemerd's Broadside-RT (GPL-3.0)." Author="ZiZc3, Kemerd" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x0936a270" Value="e86e000000e9e900b1f7e864000000c4e3792285d4f1ffff01e9c601b1f75051524969d4b00000004801da8b0d771885058b82101d0000e8510000008982101d00005a5958f60558c78b0404e96be3b0f75051c5f97ec9c5f97ec0e82d000000c5f96ec05958c5fa118bdc060000e9611da0f850518b0d2d1885058b85d0f1ffffe807000000c5f96ec05958c381e92301df3f81f92c1a09000f878e0000003d000020430f838300000050488d055edc8505e8811c000075044883c0088b0885c975098b88881f70fb67e30383e9645885c97509833db5fbf5000074504883ec08894c2404890424d90424c7042435fa0e3cd80c24d9f2ddd8d9c0d80d8ffbf500dec1d9c0da4c2404c704240ad7233cd80c24dec1d9e8d9f3c70424e12ee542d80c24d91c248b04244883c408c3" />
+      <Line Type="bytes" Address="0x0936bfa8" Value="50518b0db0b38b0467e32dffc981e1d42b57004869c110010000488b0d9fb38b04e3154801c86a10598178105eea952b740b4883c010e2f14885e4eb10488b40184885c074f283b898000000025958c3" />
+      <Line Type="bytes" Address="0x00e7a35b" Value="e910ff4e080f1f00" />
+      <Line Type="bytes" Address="0x00e7a44c" Value="e929fe4e080f1f00" />
+      <Line Type="bytes" Address="0x00e78625" Value="e9641c4f086690" />
+      <Line Type="bytes" Address="0x01d6c03c" Value="e980e25f070f1f00" />
+      <Line Type="bytes" Address="0x0a2c9f08" Value="78000000" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="Field of view 130 %" Note="Third person: the view 30 % wider (tan of half the angle x 1.3), proportions kept, cutscenes included; first person and other aspect ratios stay as shipped. Enable only one Field of view entry. ZiZc3's VI-Patch view cave, widen rule from Kemerd's Broadside-RT (GPL-3.0)." Author="ZiZc3, Kemerd" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x0936a270" Value="e86e000000e9e900b1f7e864000000c4e3792285d4f1ffff01e9c601b1f75051524969d4b00000004801da8b0d771885058b82101d0000e8510000008982101d00005a5958f60558c78b0404e96be3b0f75051c5f97ec9c5f97ec0e82d000000c5f96ec05958c5fa118bdc060000e9611da0f850518b0d2d1885058b85d0f1ffffe807000000c5f96ec05958c381e92301df3f81f92c1a09000f878e0000003d000020430f838300000050488d055edc8505e8811c000075044883c0088b0885c975098b88881f70fb67e30383e9645885c97509833db5fbf5000074504883ec08894c2404890424d90424c7042435fa0e3cd80c24d9f2ddd8d9c0d80d8ffbf500dec1d9c0da4c2404c704240ad7233cd80c24dec1d9e8d9f3c70424e12ee542d80c24d91c248b04244883c408c3" />
+      <Line Type="bytes" Address="0x0936bfa8" Value="50518b0db0b38b0467e32dffc981e1d42b57004869c110010000488b0d9fb38b04e3154801c86a10598178105eea952b740b4883c010e2f14885e4eb10488b40184885c074f283b898000000025958c3" />
+      <Line Type="bytes" Address="0x00e7a35b" Value="e910ff4e080f1f00" />
+      <Line Type="bytes" Address="0x00e7a44c" Value="e929fe4e080f1f00" />
+      <Line Type="bytes" Address="0x00e78625" Value="e9641c4f086690" />
+      <Line Type="bytes" Address="0x01d6c03c" Value="e980e25f070f1f00" />
+      <Line Type="bytes" Address="0x0a2c9f08" Value="82000000" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="the game" Name="Field of view 140 %" Note="Third person: the view 40 % wider (tan of half the angle x 1.4), proportions kept, cutscenes included; first person and other aspect ratios stay as shipped. Enable only one Field of view entry. ZiZc3's VI-Patch view cave, widen rule from Kemerd's Broadside-RT (GPL-3.0)." Author="ZiZc3, Kemerd" PatchVer="1.0" AppVer="01.002.001" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x0936a270" Value="e86e000000e9e900b1f7e864000000c4e3792285d4f1ffff01e9c601b1f75051524969d4b00000004801da8b0d771885058b82101d0000e8510000008982101d00005a5958f60558c78b0404e96be3b0f75051c5f97ec9c5f97ec0e82d000000c5f96ec05958c5fa118bdc060000e9611da0f850518b0d2d1885058b85d0f1ffffe807000000c5f96ec05958c381e92301df3f81f92c1a09000f878e0000003d000020430f838300000050488d055edc8505e8811c000075044883c0088b0885c975098b88881f70fb67e30383e9645885c97509833db5fbf5000074504883ec08894c2404890424d90424c7042435fa0e3cd80c24d9f2ddd8d9c0d80d8ffbf500dec1d9c0da4c2404c704240ad7233cd80c24dec1d9e8d9f3c70424e12ee542d80c24d91c248b04244883c408c3" />
+      <Line Type="bytes" Address="0x0936bfa8" Value="50518b0db0b38b0467e32dffc981e1d42b57004869c110010000488b0d9fb38b04e3154801c86a10598178105eea952b740b4883c010e2f14885e4eb10488b40184885c074f283b898000000025958c3" />
+      <Line Type="bytes" Address="0x00e7a35b" Value="e910ff4e080f1f00" />
+      <Line Type="bytes" Address="0x00e7a44c" Value="e929fe4e080f1f00" />
+      <Line Type="bytes" Address="0x00e78625" Value="e9641c4f086690" />
+      <Line Type="bytes" Address="0x01d6c03c" Value="e980e25f070f1f00" />
+      <Line Type="bytes" Address="0x0a2c9f08" Value="8c000000" />
+    </PatchList>
+  </Metadata>
+</Patch>
