@@ -1,0 +1,30 @@
+GameSub audio probe (PS5 payload)
+Licensed under GPL-3.0-or-later (see LICENSE).
+
+This probe includes code from:
+
+  HearBridge-PS5
+  Copyright (c) 2026 X-F1REBALL-X
+  https://github.com/X-F1REBALL-X/HearBridge-PS5
+  GPL-3.0-or-later
+
+  SoundBridge-PS5 (which carries the HearBridge code used here)
+  https://github.com/Xnos666/SoundBridge-PS5
+  GPL-3.0-or-later
+
+  Used unchanged: src/creds.*, src/log.*, src/notify.*, src/util.*,
+  check_imports.sh and the import allow-list (imports-allow.txt, from
+  imports-1.0.2.txt). Adapted: src/avcap2_probe.* (from src/avcap2.c: the
+  libSceAvcap2 NIDs, OpenAudio parameter block, read meta and auth-mode
+  fallbacks; the read loop moved to src/main.c so the probe can try several
+  read settings and keep the raw bytes). Upstream commits: UPSTREAM.txt.
+
+src/sysmon.c is written for this probe. Its per-core CPU reading from the
+idle threads (sceKernelGetCpuUsage + SceIdleCpuN) follows the method described
+in ps5-mvfg (https://github.com/Swordpdf/ps5-mvfg, native/one/sensors.inc),
+which credits PrefBar (X1NONs/PrefBar); no code was copied from either.
+
+Built with ps5-payload-sdk (https://github.com/ps5-payload-dev/sdk).
+
+This is an independent homebrew project, not affiliated with or endorsed by
+Sony Interactive Entertainment or Rockstar Games.

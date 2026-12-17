@@ -1,0 +1,29 @@
+# ---- 构建产物 / build outputs ----
+/dist/
+/build/
+/probe/build/
+/probe/dist/
+*.o
+*.obj
+*.elf
+*.exe
+
+# ---- 运行时临时文件 / runtime scratch ----
+/pic-*.bin
+*.log
+
+# ---- 原始字体（体积大，OFL 授权，可从官方下载；见 README「构建」）----
+# 保留许可文本 assets/fonts/OFL-*.txt 和裁剪脚本 tools/subset_fonts.py
+/assets/fonts/*.otf
+/assets/fonts/*.ttf
+
+# ---- 大体积数据源（不入库）----
+/gamesub-data/
+*.wav
+
+# ---- 编辑器 / OS ----
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
